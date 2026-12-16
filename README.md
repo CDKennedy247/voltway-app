@@ -140,7 +140,7 @@ docs/                        QA and security note, AI build log
 
 | Platform | Build | Status |
 |---|---|---|
-| Android | [EAS preview build (APK)](https://expo.dev/accounts/ckennedy247/projects/voltway/builds/05b74f22-7e4c-4199-b489-bf1126c16dbb) | Rebuilt on 16 Dec 2026 with the Android notification fixes, using a free Expo account (`npx eas-cli build -p android --profile preview`). Installable APK. |
+| Android | [EAS preview build (APK)](https://expo.dev/accounts/ckennedy247/projects/voltway/builds/20b5cea0-cb3c-4647-9b7f-2c50e7c609c4) | Installable APK from a free Expo account. Tested on an Appetize emulator: local scheduling works. Testing caught two Android bugs (notification channel; Android 13+ reporting "denied" before the first ask). The second is fixed in code after this build; it and the deep-link tap still need verifying on Android. |
 | iOS | Expo Go (SDK 58) | Runs on iPhone via Expo Go. An installable iOS build needs a paid Apple Developer account. |
 
 ## Store readiness (build config)
