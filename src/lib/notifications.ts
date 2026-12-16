@@ -33,7 +33,10 @@ const qa = globalThis as unknown as QaHooks;
 
 export async function getPermissionStatus(): Promise<PermissionStatus> {
   if (Platform.OS === 'web') return qa.__qaPermission ?? 'denied';
-  const { status } = await Notifications.getPermissionsAsync();
+  const { status, canAskAgain } = await Notifications.getPermissionsAsync();
+  // Android 13+ reports "denied" before the app has ever asked. If the OS will still show
+  // the prompt, treat it as undetermined so the user gets the primer, not the Settings card.
+  if (status !== 'granted' && canAskAgain) return 'undetermined';
   return status as PermissionStatus;
 }
 
